@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Bot, X, Send, Sparkles, CheckCircle2, MessageCircle } from 'lucide-react';
-import { SITE_CONFIG } from '../config/siteConfig';
+import { SITE_CONFIG, PRICING_TIERS } from '../config/siteConfig';
 import { submitLead } from '../lib/leadsService';
 
 const QUICK_PROMPTS = [
@@ -13,7 +13,13 @@ function getSmartLocalReply(text) {
   const q = text.toLowerCase();
 
   if (q.includes('price') || q.includes('cost') || q.includes('pricing') || q.includes('plan')) {
-    return "We offer 3 packages—Starter AI Website, Growth Lead Engine (Most Popular with 3D visuals + Mini CRM), and Custom Automation Suite—tailored for India (INR) and USA/Canada/Australia (USD). Tell me your business type or click 'Free Preview' to get a custom quote!";
+    const tierSummary = PRICING_TIERS.map((tier) => {
+      const priceLabel = tier.originalPrice
+        ? `${tier.priceUsd} (${tier.discountBadge || 'discounted'}, reg. ${tier.originalPrice})`
+        : tier.priceUsd;
+      return `${tier.name}: ${priceLabel}`;
+    }).join(', ');
+    return `We offer ${PRICING_TIERS.length} transparent USD packages—${tierSummary}. Tell me your business type or click 'Book a free preview' to get a tailored recommendation!`;
   }
   if (q.includes('ai') || q.includes('receptionist') || q.includes('chatbot') || q.includes('how')) {
     return "Our 24/7 AI Receptionist greets every website visitor in under 10 seconds, answers FAQs about your services and timings, captures their name & WhatsApp/email, and pushes the lead straight into your password-protected Mini CRM!";
@@ -59,6 +65,11 @@ export function AiReceptionistWidget() {
     const text = (rawText ?? input).trim();
     if (!text) return;
 
+    const priorHistory = messages.slice(-12).map((m) => ({
+      role: m.role === 'assistant' ? 'model' : 'user',
+      text: m.text,
+    }));
+
     setMessages((prev) => [...prev, { role: 'user', text }]);
     if (!rawText) setInput('');
 
@@ -91,7 +102,7 @@ export function AiReceptionistWidget() {
         const res = await fetch('/api/chat', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ message: text }),
+          body: JSON.stringify({ message: text, history: priorHistory }),
         });
         if (res.ok) {
           const data = await res.json();

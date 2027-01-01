@@ -14,7 +14,6 @@ import {
 } from 'lucide-react';
 import { NICHE_DEMOS, PREVIOUS_WORK, SITE_CONFIG } from '../config/siteConfig';
 import { Tilt3DCard } from '../components/Tilt3DCard';
-import { submitLead } from '../lib/leadsService';
 
 function getNicheReply(demoId, question) {
   const q = question.toLowerCase();
@@ -67,19 +66,11 @@ export function DemosPage({ onNavigate }) {
     if (!text) setChatInput('');
   };
 
-  const handleSimSubmit = async (e) => {
+  const handleSimSubmit = (e) => {
     e.preventDefault();
-    if (!simForm.name || !simForm.phone) return;
-    await submitLead({
-      name: simForm.name,
-      business_name: `${demo.businessName} (Demo Test)`,
-      niche: demo.niche,
-      phone: simForm.phone,
-      source: 'Live Demo Simulator',
-      message: simForm.note || `Tested ${demo.businessName} live enquiry simulator`,
-    });
+    if (!simForm.name.trim() || !simForm.phone.trim()) return;
     setSimResult({
-      customer: simForm.name,
+      customer: simForm.name.trim(),
       business: demo.businessName,
     });
     setSimForm({ name: '', phone: '', note: '' });
@@ -522,7 +513,8 @@ export function DemosPage({ onNavigate }) {
                   Test Automated Enquiry &amp; Lead Capture
                 </div>
                 <div style={{ fontSize: '0.83rem', color: 'var(--ink-secondary)' }}>
-                  Try submitting a sample enquiry to preview the instant owner alert &amp; CRM log.
+                  Try submitting a sample enquiry to preview the instant owner alert &amp; CRM flow
+                  (simulated locally in your browser—no data is saved).
                 </div>
                 <input
                   className="field-input"
@@ -563,15 +555,15 @@ export function DemosPage({ onNavigate }) {
                   >
                     <div style={{ display: 'flex', alignItems: 'center', gap: 6, color: '#166534', fontWeight: 700 }}>
                       <CheckCircle2 size={15} />
-                      Enquiry Logged for {simResult.customer} ({simResult.business})
+                      Demo Preview Simulated for {simResult.customer} ({simResult.business})
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 6, color: 'var(--ink-secondary)' }}>
                       <Mail size={14} color="#6D28D9" />
-                      Owner Email Alert &amp; Customer Auto-Reply Triggered
+                      Simulated: Owner Email Alert &amp; Customer Auto-Reply
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 6, color: 'var(--ink-secondary)' }}>
                       <MessageCircle size={14} color="#16A34A" />
-                      WhatsApp Follow-Up Queued in Private Mini CRM
+                      Simulated: WhatsApp Follow-Up Queued in Private Mini CRM
                     </div>
                     <button
                       type="button"

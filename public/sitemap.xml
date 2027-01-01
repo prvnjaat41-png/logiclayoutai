@@ -1,37 +1,37 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://logiclayoutai.vercel.app/</loc>
+    <loc>https://logiclayoutai.com/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://logiclayoutai.vercel.app/demos</loc>
+    <loc>https://logiclayoutai.com/demos</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://logiclayoutai.vercel.app/pricing</loc>
+    <loc>https://logiclayoutai.com/pricing</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://logiclayoutai.vercel.app/testimonials</loc>
+    <loc>https://logiclayoutai.com/testimonials</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://logiclayoutai.vercel.app/about</loc>
+    <loc>https://logiclayoutai.com/about</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://logiclayoutai.vercel.app/contact</loc>
+    <loc>https://logiclayoutai.com/contact</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>

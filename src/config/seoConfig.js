@@ -1,7 +1,7 @@
 // Per-page SEO titles, descriptions, clean paths, and robot directives
 
 export const SITE_BASE_URL =
-  import.meta.env.VITE_SITE_URL?.replace(/\/$/, '') || 'https://logiclayoutai.vercel.app';
+  import.meta.env.VITE_SITE_URL?.replace(/\/$/, '') || 'https://logiclayoutai.com';
 
 export const PAGE_SEO = {
   home: {
