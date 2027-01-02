@@ -8,6 +8,7 @@ export default async function handler(req, res) {
 
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
+    console.error('Missing Gemini API key');
     // Signal frontend to use built-in smart fallback mode seamlessly
     return res.status(200).json({ reply: null, mode: 'local-fallback' });
   }
@@ -54,6 +55,15 @@ Keep replies friendly, concise (2-4 sentences), and invite visitors to request a
       sanitizedHistory.push({ role: 'user', parts: [{ text: trimmedMessage }] });
     }
 
+    if (!Array.isArray(sanitizedHistory) || sanitizedHistory.length === 0) {
+      return res.status(400).json({ reply: null, error: 'Message history is required' });
+    }
+
+    const payload = { contents: sanitizedHistory };
+    if (typeof systemInstruction === 'string' && systemInstruction.trim()) {
+      payload.systemInstruction = { parts: [{ text: systemInstruction.trim() }] };
+    }
+
     const response = await fetch(
       'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent',
       {
@@ -62,10 +72,8 @@ Keep replies friendly, concise (2-4 sentences), and invite visitors to request a
           'Content-Type': 'application/json',
           'x-goog-api-key': apiKey,
         },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: systemInstruction }] },
-          contents: sanitizedHistory,
-        }),
+        body: JSON.stringify(payload),
+        signal: AbortSignal.timeout(15000),
       }
     );
 
@@ -83,6 +91,7 @@ Keep replies friendly, concise (2-4 sentences), and invite visitors to request a
         .map((p) => p.text)
         .join('')
         .trim() || null;
+
     if (!reply) {
       console.error('Gemini API returned no reply:', JSON.stringify(data));
       return res.status(200).json({ reply: null, mode: 'local-fallback' });
@@ -91,6 +100,6 @@ Keep replies friendly, concise (2-4 sentences), and invite visitors to request a
     return res.status(200).json({ reply, mode: 'gemini' });
   } catch (err) {
     console.error('Gemini API request failed:', err);
-    return res.status(200).json({ reply: null, error: err.message });
+    return res.status(200).json({ reply: null, mode: 'local-fallback' });
   }
 }
