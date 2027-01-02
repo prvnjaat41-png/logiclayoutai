@@ -70,14 +70,21 @@ Keep replies friendly, concise (2-4 sentences), and invite visitors to request a
     );
 
     if (!response.ok) {
+      const errorText = await response.text().catch(() => '');
+      console.error('Gemini API error:', response.status, response.statusText, errorText);
       return res.status(200).json({ reply: null, mode: 'local-fallback' });
     }
 
     const data = await response.json();
     const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || null;
+    if (!reply) {
+      console.error('Gemini API returned no reply:', JSON.stringify(data));
+      return res.status(200).json({ reply: null, mode: 'local-fallback' });
+    }
 
     return res.status(200).json({ reply, mode: 'gemini' });
   } catch (err) {
+    console.error('Gemini API request failed:', err);
     return res.status(200).json({ reply: null, error: err.message });
   }
 }
